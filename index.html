@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kshitij Tiwari · Machine Learning</title>
+<meta name="description" content="Kshitij Tiwari, M.Tech (Data Engineering) at IIIT Allahabad. Search & ranking, explainable AI and applied machine learning.">
+<meta property="og:title" content="Kshitij Tiwari · Machine Learning">
+<meta property="og:description" content="Search & ranking, explainable AI and applied machine learning. M.Tech, IIIT Allahabad.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EKT%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #fbfbf9; --surface: #ffffff; --ink: #16181d; --muted: #5b616e; --faint: #8a909c;
+    --line: #e6e6e1; --accent: #0f766e; --accent-ink: #ffffff; --accent-soft: #e6f3f1;
+    --bar: #c9d6d3; --shadow: 0 1px 2px rgba(16,24,40,.04), 0 4px 16px rgba(16,24,40,.05);
+    --radius: 14px; --max: 1060px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1013; --surface: #16191e; --ink: #eceef1; --muted: #a3a9b4; --faint: #7a808b;
+      --line: #262a31; --accent: #2dd4bf; --accent-ink: #062723; --accent-soft: #12302c;
+      --bar: #33413f; --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+         background: var(--bg); color: var(--ink); line-height: 1.6; font-size: 16px;
+         -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 10; backdrop-filter: saturate(180%) blur(10px);
+        background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { font-weight: 700; letter-spacing: -.01em; text-decoration: none; }
+  .logo span { color: var(--accent); }
+  .links { display: flex; gap: 24px; font-size: 14.5px; }
+  .links a { text-decoration: none; color: var(--muted); }
+  .links a:hover { color: var(--ink); }
+
+  /* hero */
+  header.hero { padding: 88px 24px 56px; }
+  .eyebrow { font-size: 14px; font-weight: 600; color: var(--accent); letter-spacing: .02em; margin-bottom: 14px; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.08; letter-spacing: -.03em; font-weight: 750; max-width: 16ch; }
+  .lede { margin-top: 20px; font-size: 1.12rem; color: var(--muted); max-width: 60ch; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px;
+         font-size: 14.5px; font-weight: 600; text-decoration: none; border: 1px solid var(--line);
+         background: var(--surface); transition: border-color .15s, transform .15s; }
+  .btn:hover { border-color: var(--faint); transform: translateY(-1px); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line);
+           border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 56px; }
+  .stat { background: var(--surface); padding: 20px 22px; }
+  .stat b { display: block; font-size: 1.6rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 13.5px; color: var(--muted); }
+
+  /* sections */
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 1.5rem; letter-spacing: -.02em; margin-bottom: 8px; }
+  .sub { color: var(--muted); margin-bottom: 32px; max-width: 62ch; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+
+  /* featured */
+  .featured { display: grid; grid-template-columns: 1.25fr 1fr; gap: 0; overflow: hidden; }
+  .featured .body { padding: 30px; }
+  .featured .side { padding: 30px; border-left: 1px solid var(--line); background: color-mix(in srgb, var(--accent-soft) 45%, var(--surface)); }
+  .tag { display: inline-block; font-size: 12px; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  h3 { font-size: 1.25rem; letter-spacing: -.015em; line-height: 1.3; }
+  .meta { font-size: 13.5px; color: var(--faint); margin: 6px 0 14px; }
+  .body p { color: var(--muted); }
+  ul.points { list-style: none; margin: 16px 0 20px; display: grid; gap: 10px; }
+  ul.points li { position: relative; padding-left: 18px; color: var(--muted); font-size: 15px; }
+  ul.points li::before { content: ""; position: absolute; left: 0; top: .68em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); }
+  ul.points b { color: var(--ink); font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 12.5px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: var(--surface); }
+  .linkrow { display: flex; gap: 16px; margin-top: 20px; font-size: 14.5px; font-weight: 600; }
+  .linkrow a { color: var(--accent); text-decoration: none; }
+  .linkrow a:hover { text-decoration: underline; }
+
+  .chart-title { font-size: 13.5px; font-weight: 650; margin-bottom: 4px; }
+  .chart-note { font-size: 12.5px; color: var(--faint); margin-bottom: 16px; }
+  .bars { display: grid; gap: 12px; }
+  .bar { display: grid; grid-template-columns: 112px 1fr 44px; align-items: center; gap: 10px; font-size: 13px; }
+  .bar .track { height: 12px; background: color-mix(in srgb, var(--line) 60%, transparent); border-radius: 6px; overflow: hidden; }
+  .bar .fill { height: 100%; background: var(--bar); border-radius: 6px; }
+  .bar.best .fill { background: var(--accent); }
+  .bar .v { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .bar.best .v, .bar.best .name { color: var(--ink); font-weight: 650; }
+  .pipeline { margin-top: 24px; display: grid; gap: 8px; font-size: 13px; }
+  .step { display: flex; gap: 10px; align-items: baseline; color: var(--muted); }
+  .step i { font-style: normal; font-weight: 700; color: var(--accent); min-width: 16px; }
+
+  /* grid of projects */
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 18px; }
+  .project { padding: 24px; display: flex; flex-direction: column; }
+  .project p.desc { color: var(--muted); font-size: 14.5px; margin: 4px 0 14px; }
+  .project .meta { margin-bottom: 10px; }
+  .project .kpi { font-size: 13.5px; margin-bottom: 14px; flex: 1; }
+  .project .kpi.none { margin: 0; }
+  .project .kpi b { color: var(--accent); }
+
+  /* timeline */
+  .rows { display: grid; gap: 14px; }
+  .row { padding: 22px 24px; display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; }
+  .row h3 { font-size: 1.05rem; }
+  .row .when { font-size: 13.5px; color: var(--faint); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .row .what { color: var(--muted); font-size: 14.5px; grid-column: 1 / -1; }
+  .row ul.points { margin: 10px 0 0; grid-column: 1 / -1; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .skills { padding: 24px; display: grid; gap: 18px; }
+  .skills h4, .ach h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--faint); margin-bottom: 8px; font-weight: 650; }
+  .ach { padding: 24px; }
+  .ach ul.points { margin: 0; }
+
+  /* contact */
+  .contact { padding: 36px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .contact h2 { margin: 0 0 6px; }
+  .contact p { color: var(--muted); }
+  footer { padding: 32px 0 48px; color: var(--faint); font-size: 13.5px; }
+
+  @media (max-width: 900px) {
+    .featured { grid-template-columns: 1fr; }
+    .featured .side { border-left: 0; border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 640px) {
+    .links { display: none; }
+    header.hero { padding: 56px 24px 40px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .grid, .two { grid-template-columns: 1fr; }
+    .row { grid-template-columns: 1fr; }
+    .featured .body, .featured .side { padding: 22px; }
+    .bar { grid-template-columns: 104px 1fr 40px; font-size: 12.5px; }
+    .bar .name { white-space: nowrap; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Kshitij Tiwari<span>.</span></a>
+    <div class="links">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+  <header class="hero wrap">
+    <p class="eyebrow">M.Tech, Data Engineering · IIIT Allahabad</p>
+    <h1>I build search, ranking and explainable ML systems.</h1>
+    <p class="lede">I'm a master's student who likes ML that is measured honestly: strong baselines, grouped cross-validation,
+      significance tests, and explanations you can show to the people who use the model.
+      Right now that means learning-to-rank for product search and multi-modal survival prediction for breast cancer.</p>
+    <div class="cta">
+      <a class="btn primary" href="#work">See my work</a>
+      <a class="btn" href="assets/Kshitij_Tiwari_Resume.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v14H6zM13 3.5V9h5.5zM9 13h8v1.6H9zm0 3.4h8V18H9z"/></svg>Resume</a>
+      <a class="btn" href="https://github.com/Kshitij66" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.6 0 0 3.6 0 8c0 3.5 2.3 6.5 5.5 7.6.4.1.5-.2.5-.4v-1.4c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8.6-.2 1.3-.3 2-.3s1.4.1 2 .3c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.6 3.9.3.3.5.8.5 1.5v2.2c0 .2.1.5.6.4C13.7 14.5 16 11.5 16 8c0-4.4-3.6-8-8-8z"/></svg>GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/kshitij-tiwari-327228191/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zm7 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>LinkedIn</a>
+    </div>
+
+    <div class="stats" role="list">
+      <div class="stat" role="listitem"><b>+14.7%</b><span>NDCG@10 over BM25 in product search</span></div>
+      <div class="stat" role="listitem"><b>0.849</b><span>AUC-ROC, multi-modal survival model</span></div>
+      <div class="stat" role="listitem"><b>9.14</b><span>M.Tech CGPA, IIIT Allahabad</span></div>
+      <div class="stat" role="listitem"><b>GATE ×2</b><span>Qualified CS &amp; IT, 2024 and 2025</span></div>
+    </div>
+  </header>
+
+  <section id="work">
+    <div class="wrap">
+      <h2>Selected work</h2>
+      <p class="sub">Each project comes with real data, an honest baseline and a number I can defend.</p>
+
+      <article class="card featured">
+        <div class="body">
+          <span class="tag">Featured · Search &amp; ranking</span>
+          <h3>E-commerce Product Search &amp; Learning-to-Rank</h3>
+          <p class="meta">October 2026 · Amazon ESCI Shopping Queries (KDD Cup 2022)</p>
+          <p class="desc">A two-stage search engine over a 58K-product catalogue, with 3,000 real shopping queries and 60K human relevance labels.</p>
+          <ul class="points">
+            <li>From-scratch <b>BM25</b> and <b>MiniLM embeddings</b>, fused with Reciprocal Rank Fusion, then re-ranked by <b>LightGBM LambdaMART</b> on 23 features.</li>
+            <li>A label-free <b>query parser</b> (brand, colour, product type, numbers, negation) adds <b>+0.08 NDCG@10</b> on queries that contain numbers.</li>
+            <li>Validated with query-grouped CV, Amazon's <b>official test split</b>, bootstrap CIs and a Wilcoxon test (p &lt; 1e-50).</li>
+            <li>Served through <b>FastAPI</b>, with <b>SHAP</b> reasons for every result, at about 75 ms per query.</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">LightGBM</span><span class="chip">Sentence-Transformers</span>
+            <span class="chip">SHAP</span><span class="chip">FastAPI</span><span class="chip">SQLite</span>
+          </div>
+          <div class="linkrow">
+            <a href="https://github.com/Kshitij66/ecommerce-product-search-ltr" target="_blank" rel="noopener">Code &amp; README →</a>
+            <a href="https://github.com/Kshitij66/ecommerce-product-search-ltr/blob/main/reports/results.md" target="_blank" rel="noopener">Full results →</a>
+          </div>
+        </div>
+        <div class="side">
+          <p class="chart-title">NDCG@10 on 3,000 held-out queries</p>
+          <p class="chart-note">Each stage adds signal; higher is better.</p>
+          <div class="bars" role="img" aria-label="NDCG at 10: dense 0.440, BM25 0.474, hybrid 0.500, hybrid plus LambdaMART 0.544">
+            <div class="bar"><span class="name">Dense only</span><div class="track"><div class="fill" style="width:80.9%"></div></div><span class="v">0.440</span></div>
+            <div class="bar"><span class="name">BM25</span><div class="track"><div class="fill" style="width:87.1%"></div></div><span class="v">0.474</span></div>
+            <div class="bar"><span class="name">Hybrid (RRF)</span><div class="track"><div class="fill" style="width:91.9%"></div></div><span class="v">0.500</span></div>
+            <div class="bar best"><span class="name">+ LambdaMART</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">0.544</span></div>
+          </div>
+          <div class="pipeline">
+            <div class="step"><i>1</i>Retrieve: BM25 (2 fields) + MiniLM → top 300 each</div>
+            <div class="step"><i>2</i>Fuse: Reciprocal Rank Fusion → top 100</div>
+            <div class="step"><i>3</i>Understand: parse brand, colour, type, numbers</div>
+            <div class="step"><i>4</i>Rank: LambdaMART on 23 features + SHAP</div>
+          </div>
+        </div>
+      </article>
+
+      <div class="grid">
+        <article class="card project">
+          <span class="tag">Explainable AI · Healthcare</span>
+          <h3>Explainable Multi-Modal Breast Cancer Prognosis</h3>
+          <p class="meta">June 2026 · TCGA-BRCA &amp; METABRIC</p>
+          <p class="desc">Early fusion of clinical features and RNA-seq gene expression (2,000 genes, reduced with PCA) to predict 5-year survival for 933 patients. SHAP and LIME explanations, plus a Cox survival model.</p>
+          <p class="kpi"><b>0.849</b> AUC-ROC, against 0.795 for clinical-only · <b>0.802</b> on the external METABRIC cohort</p>
+          <div class="chips"><span class="chip">XGBoost</span><span class="chip">SHAP</span><span class="chip">LIME</span><span class="chip">lifelines</span></div>
+        </article>
+
+        <article class="card project">
+          <span class="tag">Agents · Safety</span>
+          <h3>Agent-Safe Order Management MCP Server</h3>
+          <p class="meta">November 2026</p>
+          <p class="desc">An MCP server that lets LLM agents work with an order database safely. Agents read freely, but every write waits for human approval and runs exactly once, using idempotency keys and compare-and-set.</p>
+          <p class="kpi"><b>29</b> adversarial misuse cases in <b>57</b> passing tests</p>
+          <div class="chips"><span class="chip">MCP</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span></div>
+          <div class="linkrow"><a href="https://github.com/Kshitij66/agent-safe-order-mcp" target="_blank" rel="noopener">Code →</a></div>
+        </article>
+
+        <article class="card project">
+          <span class="tag">Classical ML · Deployment</span>
+          <h3>Breast Cancer Diagnosis App</h3>
+          <p class="meta">July 2026 · Wisconsin Diagnostic dataset</p>
+          <p class="desc">End-to-end benign/malignant classifier: EDA, model comparison, tuned XGBoost, SHAP explanations, and a Streamlit app that shows confidence scores.</p>
+          <p class="kpi"><b>96.5%</b> accuracy · <b>96%</b> recall</p>
+          <div class="chips"><span class="chip">XGBoost</span><span class="chip">SHAP</span><span class="chip">Streamlit</span></div>
+          <div class="linkrow"><a href="https://github.com/Kshitij66/Breast-Cancer-Survival-Prediction" target="_blank" rel="noopener">Code →</a></div>
+        </article>
+
+        <article class="card project">
+          <span class="tag">Analytics · BI</span>
+          <h3>IPL Match Analytics Dashboard</h3>
+          <p class="meta">July 2026 · IPL 2008–2024, ball by ball</p>
+          <p class="desc">Cleaned and engineered ball-by-ball IPL data in Pandas, analysed it in SQL, and built a four-page Power BI dashboard for team, player, toss and season insights.</p>
+          <p class="kpi none"></p>
+          <div class="chips"><span class="chip">Pandas</span><span class="chip">SQL</span><span class="chip">Power BI</span></div>
+          <div class="linkrow"><a href="https://github.com/Kshitij66/IPL-Match-Analytics-Dashboard" target="_blank" rel="noopener">Code →</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2>Experience &amp; education</h2>
+      <p class="sub">An engineering background in cloud and deployment, now focused on machine learning.</p>
+      <div class="rows">
+        <div class="card row">
+          <h3>Indian Institute of Information Technology, Allahabad</h3><span class="when">Aug 2025 – May 2027</span>
+          <p class="what">M.Tech in Information Technology, specialising in Data Engineering · CGPA 9.14/10</p>
+        </div>
+        <div class="card row">
+          <h3>Pheme Software Pvt. Ltd. (IBM Business Partner) · Project Intern</h3><span class="when">May 2022 – Aug 2022</span>
+          <ul class="points">
+            <li>Built and deployed a containerised Java web application using <b>Spring MVC</b>, <b>Docker</b> and <b>AWS</b>.</li>
+            <li>Worked across the full SDLC, from design and implementation to testing and deployment, in a collaborative team.</li>
+          </ul>
+        </div>
+        <div class="card row">
+          <h3>University of Petroleum and Energy Studies, Dehradun</h3><span class="when">Aug 2019 – May 2023</span>
+          <p class="what">B.Tech in Computer Science, specialising in Cloud Computing and Virtualization · CGPA 8.31/10</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills &amp; achievements</h2>
+      <p class="sub">The tools I reach for, and a few milestones.</p>
+      <div class="two">
+        <div class="card skills">
+          <div><h4>ML areas</h4><div class="chips">
+            <span class="chip">Learning-to-Rank</span><span class="chip">Information Retrieval</span><span class="chip">Query Understanding</span>
+            <span class="chip">Explainable AI</span><span class="chip">Multi-Modal ML</span><span class="chip">Survival Analysis</span></div></div>
+          <div><h4>Libraries</h4><div class="chips">
+            <span class="chip">Scikit-learn</span><span class="chip">PyTorch</span><span class="chip">XGBoost</span><span class="chip">LightGBM</span>
+            <span class="chip">Sentence-Transformers</span><span class="chip">SHAP</span><span class="chip">LIME</span><span class="chip">Pandas</span>
+            <span class="chip">NumPy</span><span class="chip">FastAPI</span><span class="chip">Pytest</span><span class="chip">Streamlit</span></div></div>
+          <div><h4>Languages &amp; tools</h4><div class="chips">
+            <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">C++</span><span class="chip">Java</span>
+            <span class="chip">PostgreSQL</span><span class="chip">Docker</span><span class="chip">AWS</span><span class="chip">Apache Spark</span>
+            <span class="chip">Databricks</span><span class="chip">GitHub Actions</span><span class="chip">Power BI</span><span class="chip">Claude Code</span></div></div>
+        </div>
+        <div class="card ach">
+          <h4>Achievements</h4>
+          <ul class="points">
+            <li>Qualified <b>GATE</b> in Computer Science &amp; IT twice (2024, 2025).</li>
+            <li>Dean's merit list in Semesters II, VI and VIII.</li>
+            <li>Solved <b>500+</b> data-structures and algorithms problems across coding platforms.</li>
+            <li>IBM Enterprise Design Thinking &amp; Co-creator badges; AWS Academy Graduate &amp; Cloud Foundations.</li>
+          </ul>
+          <h4 style="margin-top:22px">Coursework</h4>
+          <div class="chips">
+            <span class="chip">Machine Learning</span><span class="chip">Generative AI &amp; LLMs</span><span class="chip">Big Data Analytics</span>
+            <span class="chip">Data Visualization</span><span class="chip">DBMS</span><span class="chip">Cloud Computing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="card contact">
+        <div>
+          <h2>Let's talk</h2>
+          <p>Open to ML internships in search, ranking, recommendations and applied ML.</p>
+        </div>
+        <div class="cta" style="margin:0">
+          <a class="btn primary" href="mailto:mde2025003@iiita.ac.in">mde2025003@iiita.ac.in</a>
+          <a class="btn" href="https://www.linkedin.com/in/kshitij-tiwari-327228191/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/Kshitij66" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">© 2026 Kshitij Tiwari</footer>
+</body>
+</html>
